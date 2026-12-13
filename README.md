@@ -1,7 +1,6 @@
 # Học có Teacher theo CTDE cho MAgent Battle-Zones: LOMAQ-T và PPO-T
 
 **Môn học:** Tác tử thông minh và Robot  
-**Thành viên:** Vũ Thị Kim Chi (23021489), Nguyễn Đoàn Hoài Thương (23021733), Lò Châu Minh (23021627)
 
 Kho lưu trữ này chứa mã nguồn, hai notebook huấn luyện nộp bài, các trọng số mô hình đã huấn luyện, log thực nghiệm và kịch bản đánh giá đi kèm báo cáo *"Học có teacher theo CTDE: kết hợp bot nhìn toàn cục với học tăng cường đa tác tử cho MAgent Battle-Zones"*.
 
