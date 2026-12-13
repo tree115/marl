@@ -1,0 +1,468 @@
+{
+  "smoke_test": false,
+  "total_seconds": 2397.145159052,
+  "train_seeds": {
+    "easy": 321,
+    "hard": 457
+  },
+  "config": {
+    "experiment": "unified_e321_h457_abl_no_teacher",
+    "use_pfsp": false,
+    "imitation_seconds": 240.0,
+    "online_imitation": false,
+    "ablation": "no_teacher",
+    "easy_imitation": false,
+    "hard_imitation": false,
+    "hard_envs": 2,
+    "teacher_stride": 1,
+    "reuse_easy_time": true,
+    "export_temperature": 0.7,
+    "attack_mask": "enemy_presence_from_local_observation",
+    "attack_mask_settings": [
+      "easy",
+      "hard"
+    ],
+    "wall_movement_mask": false,
+    "hard_self_play_probability": 0.1,
+    "self_play_warmup_steps": 20000,
+    "self_play_refresh_steps": 10000,
+    "easy_checkpoint_selection": "last",
+    "hard_checkpoint_selection": "internal_validation",
+    "opponent_mode": "pool",
+    "trace_episodes": 10,
+    "algorithm": "mappo",
+    "hard_value_normalization": false,
+    "hard_critic_agent_xy": false,
+    "hard_epochs": 4,
+    "hard_minibatch": 2048,
+    "hard_clip": 0.2,
+    "split_clip": true,
+    "hard_critic": "local_only",
+    "easy_critic": "central_9x9"
+  },
+  "phases": {
+    "easy": {
+      "env_steps": 72832,
+      "optimizer_steps": 13632,
+      "episodes": 1055,
+      "train_seconds": 742.34309552,
+      "collection_seconds": 456.65491307599973,
+      "optimization_seconds": 284.96459988800035,
+      "longest_step_seconds": 4.006723658999988,
+      "longest_update_seconds": 0.6353998509999883,
+      "last_minibatch_value_rmse_raw_scale": 1.5678354501724243,
+      "throughput": {
+        "workers": 1,
+        "env_steps_per_second": 159.49023631303575,
+        "live_samples": 5897849,
+        "live_samples_per_minute": 476694.5932892645
+      },
+      "opponents": {
+        "random": {
+          "episodes_started": 1056,
+          "episodes_completed": 1055,
+          "env_steps": 72832
+        },
+        "frozen_self_play": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_attack": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_defend": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "snapshot": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "latest": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        }
+      },
+      "self_play_snapshot_steps": [],
+      "pool_snapshot_steps": [],
+      "snapshot_records": {},
+      "ppo": {
+        "epochs": 4,
+        "minibatch": 2048,
+        "clip": 0.2,
+        "rollout_len": 128
+      },
+      "value_normalization": null,
+      "step_cap": 139392,
+      "selected_env_steps": 72832,
+      "validation_seconds": 0.0,
+      "validation_seed": null,
+      "validation_candidates": [],
+      "export_seconds": 0.2745134950000647,
+      "total_seconds": 742.620312279
+    },
+    "hard": {
+      "env_steps": 213020,
+      "optimizer_steps": 26808,
+      "episodes": 1282,
+      "train_seconds": 1626.963829586,
+      "collection_seconds": 1088.5667170900026,
+      "optimization_seconds": 534.8995976729999,
+      "longest_step_seconds": 0.03428764099999171,
+      "longest_update_seconds": 0.03207485299981272,
+      "last_minibatch_value_rmse_raw_scale": 2.057884931564331,
+      "throughput": {
+        "workers": 2,
+        "env_steps_per_second": 195.68851100780765,
+        "live_samples": 12062470,
+        "live_samples_per_minute": 444845.9067367012,
+        "batched_inference_seconds": 328.96185226499915,
+        "dispatch_wait_seconds": 400.6431575970422,
+        "worker_cpu_seconds": {
+          "engine": 325.24471299797654,
+          "teacher": 0.0
+        }
+      },
+      "opponents": {
+        "random": {
+          "episodes_started": 275,
+          "episodes_completed": 275,
+          "env_steps": 43954
+        },
+        "frozen_self_play": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_attack": {
+          "episodes_started": 238,
+          "episodes_completed": 237,
+          "env_steps": 25725
+        },
+        "heur_defend": {
+          "episodes_started": 437,
+          "episodes_completed": 437,
+          "env_steps": 24849
+        },
+        "snapshot": {
+          "episodes_started": 168,
+          "episodes_completed": 167,
+          "env_steps": 50221
+        },
+        "latest": {
+          "episodes_started": 166,
+          "episodes_completed": 166,
+          "env_steps": 68271
+        }
+      },
+      "imitation": null,
+      "online_teacher": {
+        "labels": 0,
+        "masked": 0,
+        "updates": 0,
+        "mean_loss": null
+      },
+      "self_play_snapshot_steps": [
+        20096,
+        30208,
+        40320,
+        50432,
+        60544,
+        70656,
+        80768,
+        90880,
+        100992,
+        111104,
+        121216,
+        131328,
+        141440,
+        151552,
+        161664,
+        171776,
+        181888,
+        192000,
+        202112,
+        212224
+      ],
+      "pool_snapshot_steps": [
+        20096,
+        60544,
+        100992,
+        121216,
+        141440,
+        171776,
+        202112,
+        212224
+      ],
+      "snapshot_records": {
+        "20096": {
+          "ema_outcome": 0.9898622202047773,
+          "episodes_started": 37,
+          "episodes_completed": 37,
+          "env_steps": 9578
+        },
+        "30208": {
+          "ema_outcome": 0.9073489905574079,
+          "episodes_started": 16,
+          "episodes_completed": 16,
+          "env_steps": 4522
+        },
+        "40320": {
+          "ema_outcome": 0.9452905054342439,
+          "episodes_started": 21,
+          "episodes_completed": 21,
+          "env_steps": 2128
+        },
+        "50432": {
+          "ema_outcome": 0.5950000000000001,
+          "episodes_started": 2,
+          "episodes_completed": 2,
+          "env_steps": 719
+        },
+        "60544": {
+          "ema_outcome": 0.7415256489745501,
+          "episodes_started": 13,
+          "episodes_completed": 13,
+          "env_steps": 4915
+        },
+        "70656": {
+          "ema_outcome": 0.7342795,
+          "episodes_started": 6,
+          "episodes_completed": 6,
+          "env_steps": 1801
+        },
+        "80768": {
+          "ema_outcome": 0.8732663793799014,
+          "episodes_started": 23,
+          "episodes_completed": 23,
+          "env_steps": 8253
+        },
+        "90880": {
+          "ema_outcome": 0.545,
+          "episodes_started": 3,
+          "episodes_completed": 3,
+          "env_steps": 1255
+        },
+        "100992": {
+          "ema_outcome": 0.745303653055,
+          "episodes_started": 11,
+          "episodes_completed": 11,
+          "env_steps": 3541
+        },
+        "111104": {
+          "ema_outcome": 0.5950000000000001,
+          "episodes_started": 2,
+          "episodes_completed": 2,
+          "env_steps": 798
+        },
+        "121216": {
+          "ema_outcome": 0.6822430344999999,
+          "episodes_started": 10,
+          "episodes_completed": 10,
+          "env_steps": 3516
+        },
+        "131328": {
+          "ema_outcome": 0.6355000000000001,
+          "episodes_started": 3,
+          "episodes_completed": 3,
+          "env_steps": 791
+        },
+        "141440": {
+          "ema_outcome": 0.32656681714050007,
+          "episodes_started": 12,
+          "episodes_completed": 12,
+          "env_steps": 4187
+        },
+        "151552": {
+          "ema_outcome": 0.405,
+          "episodes_started": 2,
+          "episodes_completed": 2,
+          "env_steps": 1000
+        },
+        "161664": {
+          "ema_outcome": 0.5,
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "171776": {
+          "ema_outcome": 0.47624500000000003,
+          "episodes_started": 6,
+          "episodes_completed": 5,
+          "env_steps": 2717
+        },
+        "181888": {
+          "ema_outcome": 0.5,
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "192000": {
+          "ema_outcome": 0.55,
+          "episodes_started": 1,
+          "episodes_completed": 1,
+          "env_steps": 500
+        },
+        "202112": {
+          "ema_outcome": 0.5,
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "212224": {
+          "ema_outcome": 0.5,
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        }
+      },
+      "ppo": {
+        "epochs": 4,
+        "minibatch": 2048,
+        "clip": 0.2,
+        "rollout_len": 128
+      },
+      "value_normalization": null,
+      "step_cap": 213020,
+      "selected_env_steps": 196608,
+      "validation_seconds": 27.32830091300002,
+      "validation_seed": 1000,
+      "validation_candidates": [
+        {
+          "env_steps": 213020,
+          "scores": {
+            "heuristic": [
+              0.9296296296296297,
+              0.9444444444444445,
+              0.934567901234568
+            ],
+            "random": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "retreat": [
+              0.9765432098765433,
+              0.980246913580247,
+              0.9765432098765433
+            ]
+          },
+          "panel_score": 0.9614403292181071
+        },
+        {
+          "env_steps": 147456,
+          "scores": {
+            "heuristic": [
+              0.9382716049382717,
+              0.9382716049382717,
+              0.9308641975308642
+            ],
+            "random": [
+              1.0,
+              0.9987654320987654,
+              1.0
+            ],
+            "retreat": [
+              0.9641975308641976,
+              0.9790123456790124,
+              0.9790123456790124
+            ]
+          },
+          "panel_score": 0.9600411522633746
+        },
+        {
+          "env_steps": 163840,
+          "scores": {
+            "heuristic": [
+              0.9333333333333333,
+              0.9358024691358026,
+              0.9246913580246914
+            ],
+            "random": [
+              1.0,
+              1.0,
+              0.9987654320987654
+            ],
+            "retreat": [
+              0.9703703703703704,
+              0.9765432098765433,
+              0.9814814814814815
+            ]
+          },
+          "panel_score": 0.9583950617283951
+        },
+        {
+          "env_steps": 180224,
+          "scores": {
+            "heuristic": [
+              0.9197530864197532,
+              0.09753086419753086,
+              0.9234567901234568
+            ],
+            "random": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "retreat": [
+              0.9654320987654321,
+              0.971604938271605,
+              0.971604938271605
+            ]
+          },
+          "panel_score": 0.8143209876543209
+        },
+        {
+          "env_steps": 196608,
+          "scores": {
+            "heuristic": [
+              0.9444444444444445,
+              0.9395061728395062,
+              0.9382716049382717
+            ],
+            "random": [
+              0.9987654320987654,
+              0.9987654320987654,
+              1.0
+            ],
+            "retreat": [
+              0.9777777777777779,
+              0.9765432098765433,
+              0.9814814814814815
+            ]
+          },
+          "panel_score": 0.9637860082304527
+        },
+        {
+          "env_steps": 212992,
+          "scores": {
+            "heuristic": [
+              0.9370370370370371,
+              0.9308641975308642,
+              0.9320987654320988
+            ],
+            "random": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "retreat": [
+              0.9753086419753088,
+              0.9753086419753088,
+              0.9827160493827161
+            ]
+          },
+          "panel_score": 0.9600000000000001
+        }
+      ],
+      "export_seconds": 0.08720044800020332,
+      "total_seconds": 1654.523520163
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "smoke_test": false,
+  "total_seconds": 72.37962191599999,
+  "train_seeds": {
+    "easy": 321,
+    "hard": 457
+  },
+  "config": {
+    "experiment": "unified_e321_h457_abl_no_rl",
+    "use_pfsp": false,
+    "imitation_seconds": 240.0,
+    "online_imitation": true,
+    "ablation": "no_rl",
+    "easy_imitation": true,
+    "hard_imitation": true,
+    "hard_envs": 2,
+    "teacher_stride": 1,
+    "reuse_easy_time": true,
+    "export_temperature": 0.7,
+    "attack_mask": "enemy_presence_from_local_observation",
+    "attack_mask_settings": [
+      "easy",
+      "hard"
+    ],
+    "wall_movement_mask": false,
+    "hard_self_play_probability": 0.1,
+    "self_play_warmup_steps": 20000,
+    "self_play_refresh_steps": 10000,
+    "easy_checkpoint_selection": "last",
+    "hard_checkpoint_selection": "internal_validation",
+    "opponent_mode": "pool",
+    "trace_episodes": 10,
+    "algorithm": "mappo",
+    "hard_value_normalization": false,
+    "hard_critic_agent_xy": false,
+    "hard_epochs": 4,
+    "hard_minibatch": 2048,
+    "hard_clip": 0.2,
+    "split_clip": true,
+    "hard_critic": "local_only",
+    "easy_critic": "central_9x9"
+  },
+  "phases": {
+    "easy": {
+      "env_steps": 32,
+      "optimizer_steps": 8,
+      "episodes": 0,
+      "train_seconds": 32.95322098999998,
+      "collection_seconds": 0.4428923389999966,
+      "optimization_seconds": 0.45767781899999704,
+      "longest_step_seconds": 0.04278282699999636,
+      "longest_update_seconds": 0.27233400599999413,
+      "last_minibatch_value_rmse_raw_scale": 2.0486364364624023,
+      "throughput": {
+        "workers": 1,
+        "env_steps_per_second": 72.25232225116508,
+        "live_samples": 2592,
+        "live_samples_per_minute": 4719.41726264617
+      },
+      "opponents": {
+        "random": {
+          "episodes_started": 1,
+          "episodes_completed": 0,
+          "env_steps": 32
+        },
+        "frozen_self_play": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_attack": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_defend": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "snapshot": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "latest": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        }
+      },
+      "imitation": {
+        "bc": {
+          "rows": 45000,
+          "accepted": 135000,
+          "masked_labels": 0,
+          "updates": 264
+        },
+        "dagger": {
+          "rows": 90000,
+          "accepted": 180000,
+          "masked_labels": 0,
+          "updates": 352
+        },
+        "dagger_new_rows": 45000,
+        "seconds": 31.613579552000004
+      },
+      "online_teacher": {
+        "labels": 10368,
+        "masked": 0,
+        "updates": 8,
+        "mean_loss": 1.0608500391244888
+      },
+      "self_play_snapshot_steps": [],
+      "pool_snapshot_steps": [],
+      "snapshot_records": {},
+      "ppo": {
+        "epochs": 4,
+        "minibatch": 2048,
+        "clip": 0.2,
+        "rollout_len": 128
+      },
+      "value_normalization": null,
+      "step_cap": 32,
+      "selected_env_steps": 32,
+      "validation_seconds": 0.0,
+      "validation_seed": null,
+      "validation_candidates": [],
+      "export_seconds": 0.09148849300001416,
+      "total_seconds": 33.046770439
+    },
+    "hard": {
+      "env_steps": 32,
+      "optimizer_steps": 8,
+      "episodes": 0,
+      "train_seconds": 26.605469723,
+      "collection_seconds": 0.2553263829999537,
+      "optimization_seconds": 0.1412351509999894,
+      "longest_step_seconds": 0.02007113100000879,
+      "longest_update_seconds": 0.026034151999965616,
+      "last_minibatch_value_rmse_raw_scale": 1.3474410772323608,
+      "throughput": {
+        "workers": 2,
+        "env_steps_per_second": 125.32978231241306,
+        "live_samples": 2592,
+        "live_samples_per_minute": 5845.414556449476,
+        "batched_inference_seconds": 0.053731743000014376,
+        "dispatch_wait_seconds": 0.18911850300008837,
+        "worker_cpu_seconds": {
+          "engine": 0.09754000399993856,
+          "teacher": 0.20739265100002058
+        }
+      },
+      "opponents": {
+        "random": {
+          "episodes_started": 2,
+          "episodes_completed": 0,
+          "env_steps": 32
+        },
+        "frozen_self_play": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_attack": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_defend": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "snapshot": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "latest": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        }
+      },
+      "imitation": {
+        "bc": {
+          "rows": 45000,
+          "accepted": 135000,
+          "masked_labels": 0,
+          "updates": 264
+        },
+        "dagger": {
+          "rows": 90000,
+          "accepted": 180000,
+          "masked_labels": 0,
+          "updates": 352
+        },
+        "dagger_new_rows": 45000,
+        "seconds": 26.152047744000015
+      },
+      "online_teacher": {
+        "labels": 10368,
+        "masked": 0,
+        "updates": 8,
+        "mean_loss": 0.9577809274196625
+      },
+      "self_play_snapshot_steps": [],
+      "pool_snapshot_steps": [],
+      "snapshot_records": {},
+      "ppo": {
+        "epochs": 4,
+        "minibatch": 2048,
+        "clip": 0.2,
+        "rollout_len": 128
+      },
+      "value_normalization": null,
+      "step_cap": 32,
+      "selected_env_steps": 32,
+      "validation_seconds": 12.485405047999961,
+      "validation_seed": 1000,
+      "validation_candidates": [
+        {
+          "env_steps": 32,
+          "scores": {
+            "heuristic": [
+              0.9098765432098765,
+              0.9160493827160494,
+              0.9370370370370371
+            ],
+            "random": [
+              0.9987654320987654,
+              0.9975308641975309,
+              1.0
+            ],
+            "retreat": [
+              0.9728395061728395,
+              0.9666666666666668,
+              0.9740740740740741
+            ]
+          },
+          "panel_score": 0.951604938271605
+        }
+      ],
+      "export_seconds": 0.09225094099997477,
+      "total_seconds": 39.33163977399997
+    }
+  }
+}

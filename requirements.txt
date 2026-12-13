@@ -1,0 +1,6 @@
+torch>=2.0
+numpy>=1.21
+matplotlib
+scipy
+magent2==0.3.4
+# battle_zones: pip install <course dataset>/battle_zones  (needs g++)

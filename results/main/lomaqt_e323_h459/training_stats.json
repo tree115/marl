@@ -1,0 +1,341 @@
+{
+  "smoke_test": false,
+  "total_seconds": 3008.679372705,
+  "train_seeds": {
+    "easy": 323,
+    "hard": 459
+  },
+  "config": {
+    "experiment": "unified_e323_h459",
+    "use_pfsp": false,
+    "imitation_seconds": 240.0,
+    "online_imitation": true,
+    "hard_envs": 2,
+    "teacher_stride": 1,
+    "reuse_easy_time": true,
+    "export_temperature": 0.7,
+    "attack_mask": "enemy_presence_from_local_observation",
+    "attack_mask_settings": [
+      "easy",
+      "hard"
+    ],
+    "wall_movement_mask": false,
+    "hard_self_play_probability": 0.1,
+    "self_play_warmup_steps": 20000,
+    "self_play_refresh_steps": 10000,
+    "easy_checkpoint_selection": "last",
+    "hard_checkpoint_selection": "internal_validation",
+    "opponent_mode": "pool",
+    "trace_episodes": 10,
+    "algorithm": "lomaq",
+    "lomaq_neighbours": 8,
+    "lomaq_radius": 6,
+    "replay_team_steps": 10000,
+    "dueling": true,
+    "double_q": true,
+    "policy_temperature": "3/7 (export tau = 0.7 * 3/7 = 0.3)"
+  },
+  "phases": {
+    "easy": {
+      "env_steps": 35086,
+      "optimizer_steps": 8768,
+      "episodes": 538,
+      "train_seconds": 748.005236595,
+      "collection_seconds": 418.6849793300004,
+      "optimization_seconds": 290.9692860179996,
+      "longest_step_seconds": 0.05114081899995426,
+      "longest_update_seconds": 0.20671490299997686,
+      "last_rollout_td_loss": 0.11285255244001746,
+      "throughput": {
+        "workers": 1,
+        "env_steps_per_second": 83.80047465793085,
+        "live_samples": 2840832,
+        "live_samples_per_minute": 227872.629309263
+      },
+      "opponents": {
+        "random": {
+          "episodes_started": 539,
+          "episodes_completed": 538,
+          "env_steps": 35086
+        },
+        "frozen_self_play": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_attack": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_defend": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "snapshot": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "latest": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        }
+      },
+      "imitation": {
+        "bc": {
+          "rows": 45000,
+          "accepted": 135000,
+          "masked_labels": 0,
+          "updates": 264
+        },
+        "dagger": {
+          "rows": 90000,
+          "accepted": 180000,
+          "masked_labels": 0,
+          "updates": 352
+        },
+        "dagger_new_rows": 45000,
+        "seconds": 37.831189827
+      },
+      "online_teacher": {
+        "labels": 22726656,
+        "masked": 0,
+        "updates": 8768,
+        "mean_loss": 0.3229887230495113
+      },
+      "self_play_snapshot_steps": [],
+      "pool_snapshot_steps": [],
+      "snapshot_records": {},
+      "lomaq": {
+        "lr": 0.0005,
+        "batch_size": 32,
+        "replay_size": 10000,
+        "warmup": 1000,
+        "train_every": 4,
+        "target_every": 200,
+        "max_grad_norm": 10.0,
+        "epsilon_start": 0.2,
+        "epsilon_end": 0.05,
+        "epsilon_decay_steps": 5000,
+        "lomaq_K": 8,
+        "lomaq_radius": 6,
+        "margin": 0.8
+      },
+      "step_cap": 139392,
+      "selected_env_steps": 35086,
+      "validation_seconds": 0.0,
+      "validation_seed": null,
+      "validation_candidates": [],
+      "export_seconds": 0.13478274900000997,
+      "total_seconds": 748.143156606
+    },
+    "hard": {
+      "env_steps": 120430,
+      "optimizer_steps": 30080,
+      "episodes": 1796,
+      "train_seconds": 2249.807332488,
+      "collection_seconds": 1231.020892195006,
+      "optimization_seconds": 990.7217185670004,
+      "longest_step_seconds": 0.3191951760002212,
+      "longest_update_seconds": 0.04924923199996556,
+      "last_rollout_td_loss": 0.17301836307160556,
+      "throughput": {
+        "workers": 2,
+        "env_steps_per_second": 97.8293713482506,
+        "live_samples": 6694685,
+        "live_samples_per_minute": 178540.22173347257,
+        "batched_inference_seconds": 148.3303408669958,
+        "dispatch_wait_seconds": 727.0440487310145,
+        "worker_cpu_seconds": {
+          "engine": 258.0949347260189,
+          "teacher": 564.8778408440362
+        }
+      },
+      "opponents": {
+        "random": {
+          "episodes_started": 579,
+          "episodes_completed": 578,
+          "env_steps": 35365
+        },
+        "frozen_self_play": {
+          "episodes_started": 0,
+          "episodes_completed": 0,
+          "env_steps": 0
+        },
+        "heur_attack": {
+          "episodes_started": 381,
+          "episodes_completed": 381,
+          "env_steps": 15786
+        },
+        "heur_defend": {
+          "episodes_started": 297,
+          "episodes_completed": 297,
+          "env_steps": 15960
+        },
+        "snapshot": {
+          "episodes_started": 194,
+          "episodes_completed": 194,
+          "env_steps": 22144
+        },
+        "latest": {
+          "episodes_started": 347,
+          "episodes_completed": 346,
+          "env_steps": 31175
+        }
+      },
+      "imitation": {
+        "bc": {
+          "rows": 45000,
+          "accepted": 135000,
+          "masked_labels": 0,
+          "updates": 264
+        },
+        "dagger": {
+          "rows": 90000,
+          "accepted": 180000,
+          "masked_labels": 0,
+          "updates": 352
+        },
+        "dagger_new_rows": 45000,
+        "seconds": 26.456740205000074
+      },
+      "online_teacher": {
+        "labels": 54371873,
+        "masked": 0,
+        "updates": 30080,
+        "mean_loss": 0.25717232368311826
+      },
+      "self_play_snapshot_steps": [
+        20096,
+        30208,
+        40320,
+        50432,
+        60544,
+        70656,
+        80768,
+        90880,
+        100992,
+        111104
+      ],
+      "pool_snapshot_steps": [
+        20096,
+        40320,
+        60544,
+        70656,
+        80768,
+        90880,
+        100992,
+        111104
+      ],
+      "snapshot_records": {
+        "20096": {
+          "ema_outcome": 0.3029785011624583,
+          "episodes_started": 39,
+          "episodes_completed": 39,
+          "env_steps": 5622
+        },
+        "30208": {
+          "ema_outcome": 0.20894238415129077,
+          "episodes_started": 33,
+          "episodes_completed": 33,
+          "env_steps": 5627
+        },
+        "40320": {
+          "ema_outcome": 0.01907602122384731,
+          "episodes_started": 31,
+          "episodes_completed": 31,
+          "env_steps": 3042
+        },
+        "50432": {
+          "ema_outcome": 0.15690529804500009,
+          "episodes_started": 11,
+          "episodes_completed": 11,
+          "env_steps": 1558
+        },
+        "60544": {
+          "ema_outcome": 0.06754258588364964,
+          "episodes_started": 19,
+          "episodes_completed": 19,
+          "env_steps": 1342
+        },
+        "70656": {
+          "ema_outcome": 0.0750473176484996,
+          "episodes_started": 18,
+          "episodes_completed": 18,
+          "env_steps": 1249
+        },
+        "80768": {
+          "ema_outcome": 0.1263983272952847,
+          "episodes_started": 20,
+          "episodes_completed": 20,
+          "env_steps": 2090
+        },
+        "90880": {
+          "ema_outcome": 0.12709329141645007,
+          "episodes_started": 13,
+          "episodes_completed": 13,
+          "env_steps": 918
+        },
+        "100992": {
+          "ema_outcome": 0.23914845000000007,
+          "episodes_started": 7,
+          "episodes_completed": 7,
+          "env_steps": 440
+        },
+        "111104": {
+          "ema_outcome": 0.4645,
+          "episodes_started": 3,
+          "episodes_completed": 3,
+          "env_steps": 256
+        }
+      },
+      "lomaq": {
+        "lr": 0.0005,
+        "batch_size": 32,
+        "replay_size": 10000,
+        "warmup": 1000,
+        "train_every": 4,
+        "target_every": 200,
+        "max_grad_norm": 10.0,
+        "epsilon_start": 0.2,
+        "epsilon_end": 0.05,
+        "epsilon_decay_steps": 5000,
+        "lomaq_K": 8,
+        "lomaq_radius": 6,
+        "margin": 0.8
+      },
+      "step_cap": 213020,
+      "selected_env_steps": 120430,
+      "validation_seconds": 10.410381188999963,
+      "validation_seed": 1000,
+      "validation_candidates": [
+        {
+          "env_steps": 120430,
+          "scores": {
+            "heuristic": [
+              0.5,
+              0.9407407407407408,
+              0.9358024691358026
+            ],
+            "random": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "retreat": [
+              0.971604938271605,
+              0.9679012345679012,
+              0.9777777777777779
+            ]
+          },
+          "panel_score": 0.8878189300411523
+        }
+      ],
+      "export_seconds": 0.1105692710002586,
+      "total_seconds": 2260.5349521079997
+    }
+  }
+}
